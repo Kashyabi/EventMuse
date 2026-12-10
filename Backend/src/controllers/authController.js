@@ -67,6 +67,9 @@ export function logout(req, res) {
 
 export async function getMe(req, res) {
   const user = await findById(req.user.id);
-  if (!user) throw new AppError("User not found", 404);
+  if (!user) {
+    res.clearCookie(COOKIE_NAME, clearCookieOptions);
+    throw new AppError("Account no longer exists. Please sign up again", 401);
+  }
   res.json({ user });
 }
