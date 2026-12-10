@@ -62,7 +62,7 @@ export async function login(req, res) {
 
 export function logout(req, res) {
   res.clearCookie(COOKIE_NAME, clearCookieOptions);
-  res.json({ message: "Logged out successfully" });
+  res.status(200).json({ message: "Logged out successfully" });
 }
 
 export async function getMe(req, res) {
