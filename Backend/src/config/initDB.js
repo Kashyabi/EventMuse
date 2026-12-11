@@ -1,6 +1,5 @@
 import pool, { ensureDatabase, testConnection } from "./db.js";
 
-// Only the users table is needed for sign-up and login (user + admin).
 export async function initDb() {
   await ensureDatabase();
   await testConnection();
