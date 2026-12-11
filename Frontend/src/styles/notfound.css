@@ -1,0 +1,27 @@
+.nf { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; color: #1f1a2e; font-family: var(--font); }
+.nf__left { position: relative; overflow: hidden; background: #b09cf2; padding: 40px 48px; display: flex; flex-direction: column; justify-content: space-between; }
+.nf__logo { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; font-size: 20px; font-weight: 600; text-decoration: none; color: #1f1a2e; }
+.nf__logo-icon { width: 36px; height: 36px; border-radius: 10px; background: #fff; color: #6b3fc9; display: grid; place-items: center; }
+.nf__dot { position: absolute; border-radius: 50%; }
+.nf__dot--yellow { width: 74px; height: 74px; background: #fdd983; top: 11%; left: 5%; }
+.nf__dot--pink { width: 50px; height: 50px; background: #f09aa8; top: 17%; left: 84%; }
+.nf__dot--rose { width: 30px; height: 30px; background: #f3d6ea; top: 5%; left: 76%; }
+.nf__dot--green { width: 62px; height: 62px; background: #c4ecd3; bottom: 6%; left: 8%; }
+.nf__dot--blue { width: 22px; height: 22px; background: #c7e1f7; bottom: 20%; left: 4%; }
+.nf__dot--lilac { width: 280px; height: 280px; background: #c9b9f3; bottom: -110px; left: 70%; }
+.nf__hero { position: relative; z-index: 2; max-width: 380px; }
+.nf__hero h1 { font-size: 80px; line-height: 1; margin: 0; font-weight: 800; }
+.nf__hero h2 { font-size: 40px; margin: 8px 0 16px; font-weight: 700; }
+.nf__hero p { margin: 0; font-size: 16px; line-height: 1.6; }
+.nf__foot { position: relative; z-index: 2; font-size: 12px; font-weight: 600; }
+.nf__right { background: #fdf8ff; display: flex; flex-direction: column; justify-content: center; padding: 40px 56px; }
+.nf__tag { align-self: flex-start; background: #ece9f3; border-radius: 999px; padding: 6px 14px; font-size: 12px; margin-bottom: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+.nf__right h2 { font-size: 32px; margin: 0 0 10px; font-weight: 700; }
+.nf__right p { margin: 0 0 24px; color: #4b4560; max-width: 420px; line-height: 1.6; }
+.nf__btn { align-self: flex-start; border: 0; border-radius: 10px; background: #6b3fc9; color: #fff; padding: 12px 22px; font: 600 1rem var(--font); cursor: pointer; }
+.nf__btn:hover { background: #5a33ad; }
+@media (max-width: 800px) {
+  .nf { grid-template-columns: 1fr; }
+  .nf__left { min-height: 420px; padding: 28px 24px; }
+  .nf__right { padding: 40px 24px; }
+}
