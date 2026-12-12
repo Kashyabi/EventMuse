@@ -54,8 +54,14 @@ export default function RegisterPage() {
 
     try {
       setLoading(true);
-      await registerRequest({ role, fullName: name, email: mail, password });
-      navigate("/login");
+      await registerRequest({
+        role,
+        fullName: name,
+        email: mail,
+        password,
+        confirmPassword: confirm,
+      });
+      navigate("/login", { state: { registered: true } });
     } catch (err) {
       setError(err.message);
     } finally {

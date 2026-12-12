@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthLayout, { RoleToggle, PasswordField } from "../components/auth/AuthLayout";
 import Input from "../components/ui/Input";
 import Alert from "../components/ui/Alert";
@@ -8,6 +8,7 @@ import { loginRequest } from "../services/auth";
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [role, setRole] = useState("user");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,7 +37,7 @@ export default function LoginPage() {
     try {
       setLoading(true);
       await loginRequest({ role, email: loginEmail, password });
-      navigate("/");
+      navigate("/dashboard");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -54,6 +55,9 @@ export default function LoginPage() {
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         <RoleToggle role={role} onChange={changeRole} />
 
+        {location.state?.registered && !error && (
+          <Alert type="success">Account created. Log in to continue.</Alert>
+        )}
         {error && <Alert type="error">{error}</Alert>}
 
         <Input
