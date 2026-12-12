@@ -1,44 +1,54 @@
-// Temporary stand-in for a real backend: accounts live in this browser's localStorage.
-// Replace the two functions below with real API calls when the backend exists.
-import { ADMIN } from "../utils/validators";
+// Talks to the EventMuse backend. The login session is an httpOnly cookie set by the
+// server, so every request is sent with credentials: "include".
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
-const USERS_KEY = "eventmuse_users";
-const SESSION_KEY = "eventmuse_session";
-
-const readUsers = () => {
+async function request(path, { method = "GET", body } = {}) {
+  let res;
   try {
-    return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+    res = await fetch(`${API_URL}${path}`, {
+      method,
+      credentials: "include",
+      headers: body ? { "Content-Type": "application/json" } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    });
   } catch {
-    return [];
+    throw new Error("Cannot reach the server. Please check that the backend is running.");
   }
-};
 
-const hash = async (text) => {
-  const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
-};
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const error = new Error(data.message || "Something went wrong. Please try again.");
+    error.status = res.status;
+    throw error;
+  }
+  return data;
+}
 
-export async function registerRequest({ role, fullName, email, password }) {
-  if (role === "admin" && email.toLowerCase() !== ADMIN.email) {
-    throw new Error("Invalid admin account.");
-  }
-  const users = readUsers();
-  if (users.some((u) => u.role === role && u.email.toLowerCase() === email.toLowerCase())) {
-    throw new Error("An account with this email already exists.");
-  }
-  users.push({ role, fullName, email, passwordHash: await hash(email.toLowerCase() + password) });
-  localStorage.setItem(USERS_KEY, JSON.stringify(users));
-  return { role, fullName, email };
+export async function registerRequest({ role, fullName, email, password, confirmPassword }) {
+  const data = await request("/auth/register", {
+    method: "POST",
+    body: { role, name: fullName, email, password, confirmPassword },
+  });
+  return data.user;
 }
 
 export async function loginRequest({ role, email, password }) {
-  const passwordHash = await hash(email.toLowerCase() + password);
-  const user = readUsers().find(
-    (u) => u.role === role && u.email.toLowerCase() === email.toLowerCase() && u.passwordHash === passwordHash
-  );
-  if (!user) throw new Error("Incorrect email or password.");
-  const session = { role: user.role, fullName: user.fullName, email: user.email };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-  return session;
+  const data = await request("/auth/login", {
+    method: "POST",
+    body: { role, email, password },
+  });
+  return data.user;
+}
+
+export async function logoutRequest() {
+  await request("/auth/logout", { method: "POST" });
+}
+
+export async function getMe() {
+  const data = await request("/auth/me");
+  return data.user;
+}
+
+export async function getAdminStats() {
+  return request("/admin/dashboard");
 }
