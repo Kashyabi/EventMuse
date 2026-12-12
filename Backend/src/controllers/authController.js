@@ -9,6 +9,8 @@ import {
 } from "../utils/token.js";
 import { createUser, findByEmail, findById } from "../models/userModel.js";
 
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "admin@eventmuse.com").toLowerCase();
+
 export async function register(req, res) {
   const error = validateRegister(req.body);
   if (error) {
@@ -19,11 +21,9 @@ export async function register(req, res) {
   const email = req.body.email.trim().toLowerCase();
   const role = req.body.role === "admin" ? "admin" : "user";
 
-  if (role === "admin") {
-    const code = process.env.ADMIN_SIGNUP_CODE;
-    if (!code || req.body.adminCode !== code) {
-      throw new AppError("Invalid admin sign-up code", 403);
-    }
+  // The admin account is fixed: only this email may be registered as admin.
+  if (role === "admin" && email !== ADMIN_EMAIL) {
+    throw new AppError("Admin accounts must use the fixed admin email", 403);
   }
 
   const existing = await findByEmail(email);
@@ -52,11 +52,23 @@ export async function login(req, res) {
     throw new AppError("Invalid email or password", 401);
   }
 
+  // The User/Admin tab on the login page must match the account's role.
+  const requestedRole = req.body.role;
+  if (requestedRole && requestedRole !== user.role) {
+    throw new AppError(`No ${requestedRole} account found with those details`, 403);
+  }
+
   const token = signToken(user.id, user.role);
   res.cookie(COOKIE_NAME, token, cookieOptions);
   res.json({
     message: "Logged in successfully",
-    user: { id: user.id, name: user.name, email: user.email, role: user.role },
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      created_at: user.created_at,
+    },
   });
 }
 
