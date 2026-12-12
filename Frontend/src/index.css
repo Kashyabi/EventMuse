@@ -138,3 +138,13 @@ a { color: var(--purple-deep); }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+/* Dashboard */
+.dash { padding: 56px 0 88px; min-height: 60vh; }
+.dash-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+.dash-head h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.dash-head p { margin: 8px 0 0; color: var(--muted); }
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.dash-item { display: flex; flex-direction: column; gap: 6px; }
+.dash-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.dash-value { font-size: 1.2rem; font-weight: 600; overflow-wrap: anywhere; }
+.dash-badge { align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: var(--lilac-soft); color: var(--purple-deep); font-size: 0.95rem; font-weight: 600; text-transform: capitalize; }
