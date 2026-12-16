@@ -17,4 +17,15 @@ export async function initDb() {
   `);
 
   console.log("Users table ready");
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS planning_tips (
+      id         SERIAL PRIMARY KEY,
+      title      VARCHAR(100) NOT NULL,
+      tip        VARCHAR(500) NOT NULL,
+      created_at TIMESTAMP DEFAULT NOW()
+    );
+  `);
+
+  console.log("Planning tips table ready");
 }
