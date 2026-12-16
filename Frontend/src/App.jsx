@@ -3,8 +3,11 @@ import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import TermsPage from "./pages/TermsPage";
-import DashboardPage from "./pages/DashboardPage";
+import EventsPage from "./pages/EventsPage";
+import AdminDashboardPage from "./pages/AdminDashboardPage";
 import NotFound from "./pages/NotFound";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import RoleRoute from "./routes/RoleRoute";
 
 export default function App() {
   return (
@@ -12,8 +15,18 @@ export default function App() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
-      <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="/terms" element={<TermsPage />} />
+
+      {/* Logged-in pages */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<RoleRoute roles={["user"]} />}>
+          <Route path="/events" element={<EventsPage />} />
+        </Route>
+        <Route element={<RoleRoute roles={["admin"]} />}>
+          <Route path="/admin" element={<AdminDashboardPage />} />
+        </Route>
+      </Route>
+
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
