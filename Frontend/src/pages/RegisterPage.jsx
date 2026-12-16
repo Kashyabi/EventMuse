@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import AuthLayout, { RoleToggle, PasswordField } from "../components/auth/AuthLayout";
 import Input from "../components/ui/Input";
 import Alert from "../components/ui/Alert";
-import { ADMIN } from "../utils/validators";
+import { ADMIN, validateRegister } from "../utils/validators";
 import { registerRequest } from "../services/auth";
 
 export default function RegisterPage() {
@@ -15,6 +15,7 @@ export default function RegisterPage() {
   const [confirm, setConfirm] = useState("");
   const [agree, setAgree] = useState(false);
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   const isAdmin = role === "admin";
@@ -25,7 +26,9 @@ export default function RegisterPage() {
     setEmail(next === "admin" ? ADMIN.email : "");
     setPassword("");
     setConfirm("");
+    setAgree(false);
     setError("");
+    setErrors({});
   };
 
   const handleSubmit = async (e) => {
@@ -35,22 +38,15 @@ export default function RegisterPage() {
     const name = isAdmin ? ADMIN.name : fullName.trim();
     const mail = isAdmin ? ADMIN.email : email.trim();
 
-    if (!name || !mail || !password) {
-      setError("Fill in all fields.");
-      return;
-    }
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters.");
-      return;
-    }
-    if (password !== confirm) {
-      setError("Passwords do not match.");
-      return;
-    }
-    if (!agree) {
-      setError("Accept the Terms & Conditions to continue.");
-      return;
-    }
+    const found = validateRegister({
+      name,
+      email: mail,
+      password,
+      confirmPassword: confirm,
+      agree,
+    });
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
 
     try {
       setLoading(true);
@@ -87,6 +83,7 @@ export default function RegisterPage() {
           value={isAdmin ? ADMIN.name : fullName}
           onChange={(e) => setFullName(e.target.value)}
           readOnly={isAdmin}
+          error={errors.name}
           autoComplete="name"
         />
 
@@ -96,6 +93,7 @@ export default function RegisterPage() {
           value={isAdmin ? ADMIN.email : email}
           onChange={(e) => setEmail(e.target.value)}
           readOnly={isAdmin}
+          error={errors.email}
           autoComplete="email"
         />
 
@@ -103,6 +101,7 @@ export default function RegisterPage() {
           label="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          error={errors.password}
           autoComplete="new-password"
         />
 
@@ -110,6 +109,7 @@ export default function RegisterPage() {
           label="Confirm password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
+          error={errors.confirmPassword}
           autoComplete="new-password"
         />
 
@@ -121,6 +121,7 @@ export default function RegisterPage() {
             I agree to the <Link to="/terms">Terms &amp; Conditions</Link>
           </span>
         </label>
+        {errors.agree && <p className="field-error">{errors.agree}</p>}
 
         <button type="submit" className="btn btn--primary" disabled={loading}>
           {loading ? "Creating account…" : "Sign up"}

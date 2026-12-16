@@ -3,16 +3,19 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthLayout, { RoleToggle, PasswordField } from "../components/auth/AuthLayout";
 import Input from "../components/ui/Input";
 import Alert from "../components/ui/Alert";
-import { ADMIN } from "../utils/validators";
-import { loginRequest } from "../services/auth";
+import { ADMIN, validateLogin } from "../utils/validators";
+import { useAuth } from "../hooks/useAuth";
+import { homePathFor } from "../utils/roles";
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const location = useLocation();
   const [role, setRole] = useState("user");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   const isAdmin = role === "admin";
@@ -22,6 +25,7 @@ export default function LoginPage() {
     setEmail(next === "admin" ? ADMIN.email : "");
     setPassword("");
     setError("");
+    setErrors({});
   };
 
   const handleSubmit = async (e) => {
@@ -29,15 +33,14 @@ export default function LoginPage() {
     setError("");
 
     const loginEmail = isAdmin ? ADMIN.email : email.trim();
-    if (!loginEmail || !password) {
-      setError("Enter your email and password.");
-      return;
-    }
+    const found = validateLogin({ email: loginEmail, password });
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
 
     try {
       setLoading(true);
-      await loginRequest({ role, email: loginEmail, password });
-      navigate("/dashboard");
+      const user = await login({ role, email: loginEmail, password });
+      navigate(homePathFor(user.role), { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -66,6 +69,7 @@ export default function LoginPage() {
           value={isAdmin ? ADMIN.email : email}
           onChange={(e) => setEmail(e.target.value)}
           readOnly={isAdmin}
+          error={errors.email}
           autoComplete="email"
         />
 
@@ -73,6 +77,7 @@ export default function LoginPage() {
           label="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          error={errors.password}
           autoComplete="current-password"
         />
 
