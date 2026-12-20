@@ -23,11 +23,15 @@ export default function Navbar() {
           {open ? "Close" : "Menu"}
         </button>
         <nav id="nav-menu" className={`nav-menu ${open ? "is-open" : ""}`}>
-          <a href="/#features" onClick={close}>Features</a>
-          <a href="/#how-it-works" onClick={close}>How it works</a>
-          <Link to="/terms" onClick={close}>Terms &amp; Conditions</Link>
-          <Link to="/login" onClick={close}>Log in</Link>
-          <Button to="/register" onClick={close}>Get started</Button>
+          <div className="nav-links">
+            <a href="/#features" onClick={close}>Features</a>
+            <a href="/#how-it-works" onClick={close}>How it works</a>
+            <a href="/#contact" onClick={close}>Contact</a>
+          </div>
+          <div className="nav-actions">
+            <Link to="/login" onClick={close}>Log in</Link>
+            <Button to="/register" onClick={close}>Get started</Button>
+          </div>
         </nav>
       </Container>
     </header>
