@@ -1,18 +1,18 @@
 // Authentication requests to the EventMuse backend.
 import { request } from "./api";
 
-export async function registerRequest({ role, fullName, email, password, confirmPassword }) {
+export async function registerRequest({ fullName, email, password, confirmPassword }) {
   const data = await request("/auth/register", {
     method: "POST",
-    body: { role, name: fullName, email, password, confirmPassword },
+    body: { name: fullName, email, password, confirmPassword },
   });
   return data.user;
 }
 
-export async function loginRequest({ role, email, password }) {
+export async function loginRequest({ email, password }) {
   const data = await request("/auth/login", {
     method: "POST",
-    body: { role, email, password },
+    body: { email, password },
   });
   return data.user;
 }

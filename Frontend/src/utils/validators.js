@@ -1,8 +1,3 @@
-export const ADMIN = {
-  name: "EventMuse Admin",
-  email: "admin@eventmuse.com",
-};
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function checkEmail(email, errors) {
