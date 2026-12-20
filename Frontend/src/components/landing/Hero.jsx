@@ -17,7 +17,7 @@ export default function Hero() {
         <p>Guests, tasks, budgets and services in one calm place, for every event.</p>
         <div className="hero-actions">
           <Button to="/register" variant="dark">Get started</Button>
-          <Button to="/login" variant="ghost">I already have an account</Button>
+          <Button to="/login" variant="ghost">Already have an account</Button>
         </div>
       </Container>
     </section>
