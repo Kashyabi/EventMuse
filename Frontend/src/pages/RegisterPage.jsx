@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import AuthLayout, { RoleToggle, PasswordField } from "../components/auth/AuthLayout";
+import AuthLayout, { PasswordField } from "../components/auth/AuthLayout";
 import Input from "../components/ui/Input";
 import Alert from "../components/ui/Alert";
-import { ADMIN, validateRegister } from "../utils/validators";
+import { validateRegister } from "../utils/validators";
 import { registerRequest } from "../services/auth";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
-  const [role, setRole] = useState("user");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,25 +17,12 @@ export default function RegisterPage() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  const isAdmin = role === "admin";
-
-  const changeRole = (next) => {
-    setRole(next);
-    setFullName(next === "admin" ? ADMIN.name : "");
-    setEmail(next === "admin" ? ADMIN.email : "");
-    setPassword("");
-    setConfirm("");
-    setAgree(false);
-    setError("");
-    setErrors({});
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
-    const name = isAdmin ? ADMIN.name : fullName.trim();
-    const mail = isAdmin ? ADMIN.email : email.trim();
+    const name = fullName.trim();
+    const mail = email.trim();
 
     const found = validateRegister({
       name,
@@ -51,7 +37,6 @@ export default function RegisterPage() {
     try {
       setLoading(true);
       await registerRequest({
-        role,
         fullName: name,
         email: mail,
         password,
@@ -73,16 +58,13 @@ export default function RegisterPage() {
       subtitle="Sign up to plan, organise and enjoy your events."
     >
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
-        <RoleToggle role={role} onChange={changeRole} />
-
         {error && <Alert type="error">{error}</Alert>}
 
         <Input
           label="Full name"
           type="text"
-          value={isAdmin ? ADMIN.name : fullName}
+          value={fullName}
           onChange={(e) => setFullName(e.target.value)}
-          readOnly={isAdmin}
           error={errors.name}
           autoComplete="name"
         />
@@ -90,9 +72,8 @@ export default function RegisterPage() {
         <Input
           label="Email"
           type="email"
-          value={isAdmin ? ADMIN.email : email}
+          value={email}
           onChange={(e) => setEmail(e.target.value)}
-          readOnly={isAdmin}
           error={errors.email}
           autoComplete="email"
         />
