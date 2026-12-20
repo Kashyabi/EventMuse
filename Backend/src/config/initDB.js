@@ -1,3 +1,4 @@
+import { seedAdmin } from "./admin.js";
 import pool, { ensureDatabase, testConnection } from "./db.js";
 
 export async function initDb() {
@@ -17,6 +18,8 @@ export async function initDb() {
   `);
 
   console.log("Users table ready");
+
+  await seedAdmin();
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS planning_tips (
