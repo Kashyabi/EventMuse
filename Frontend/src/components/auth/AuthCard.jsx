@@ -1,17 +1,24 @@
+import Balloons from "../ui/Balloons";
+import Logo from "../ui/Logo";
 import { Link } from "react-router-dom";
 
+
+const BALLOONS = [
+  ["lilac", 13.8, 16.6, 58],
+  ["yellow", 75, 14.5, 72],
+  ["pink", 87.5, 22.7, 48],
+  ["pink", 35, 31.6, 42],
+  ["yellow", 67.5, 75.4, 50],
+  ["mint", 81.3, 84.2, 60],
+];
 
 export default function AuthCard({ headline, subtext, children }) {
   return (
     <main className="auth">
       <aside className="auth-panel">
-        <span className="dot dot--yellow" />
-        <span className="dot dot--pink" />
-        <span className="dot dot--mint" />
-        <span className="dot dot--lilac" />
+        <Balloons items={BALLOONS} />
         <Link to="/" className="logo" aria-label="EventMuse home">
-            <span className="logo-mark" aria-hidden="true">✦</span>
-            <span className="logo-text">Event<span className="logo-muse">Muse</span></span>
+            <Logo />
           </Link>
         <div>
           <h1>{headline}</h1>
