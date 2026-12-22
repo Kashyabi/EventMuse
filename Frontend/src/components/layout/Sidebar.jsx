@@ -1,25 +1,26 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
+import Icon from "../ui/Icon";
+import Logo from "../ui/Logo";
 
-// Only the pages that exist are links. The rest are shown greyed out, as in the design.
+// Items without "to" have no page yet.
 const NAV = {
   user: [
-    { label: "Events & Plan B", to: "/events" },
-    { label: "Guests & RSVP" },
-    { label: "Budget" },
-    { label: "Vendors" },
-    { label: "Schedule & Readiness" },
-    { label: "Vibe generator" },
+    { label: "Dashboard", icon: "home", to: "/dashboard" },
+    { label: "Events & Planner", icon: "events", to: "/events" },
+    { label: "Guests & RSVP", icon: "guests" },
+    { label: "Budget Planner", icon: "budget" },
+    { label: "Schedule", icon: "schedule" },
+    { label: "Vendors", icon: "vendors" },
+    { label: "AI Vibe Generator", icon: "vibe" },
   ],
   admin: [
-    { label: "Dashboard & Tips", to: "/admin" },
-    { label: "Templates" },
-    { label: "Categories" },
+    { label: "Dashboard", icon: "grid", to: "/admin" },
+    { label: "Planning Tips", icon: "tips", to: "/admin/tips" },
+    { label: "Templates", icon: "templates" },
+    { label: "Categories", icon: "categories" },
   ],
 };
-
-const ROLE_TAG = { user: "Event planner", admin: "Admin" };
-const ROLE_LABEL = { user: "Planner", admin: "Admin" };
 
 function initials(name = "") {
   const words = name.trim().split(/\s+/).filter(Boolean);
@@ -28,9 +29,10 @@ function initials(name = "") {
 }
 
 export default function Sidebar() {
-  const { user, logout } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
   const items = NAV[user.role] ?? NAV.user;
+  const name = isAdmin ? "Admin" : user.name;
 
   const handleLogout = async () => {
     await logout();
@@ -41,10 +43,9 @@ export default function Sidebar() {
     <aside className="sidebar">
       <div className="sidebar-brand">
         <span className="logo">
-          <span className="logo-mark" aria-hidden="true">✦</span>
-          <span className="logo-text">Event<span className="logo-muse">Muse</span></span>
+          <Logo />
         </span>
-        <span className="role-tag">{ROLE_TAG[user.role]}</span>
+        <span className={`role-tag ${isAdmin ? "role-tag--admin" : ""}`}>{isAdmin ? "Admin" : "Planner"}</span>
       </div>
 
       <nav className="sidebar-nav" aria-label="Main">
@@ -53,12 +54,15 @@ export default function Sidebar() {
             <NavLink
               key={item.label}
               to={item.to}
+              end
               className={({ isActive }) => `sidebar-link ${isActive ? "is-active" : ""}`}
             >
+              <Icon name={item.icon} />
               {item.label}
             </NavLink>
           ) : (
-            <span key={item.label} className="sidebar-link is-soon" aria-disabled="true">
+            <span key={item.label} className="sidebar-link is-soon" aria-disabled="true" title="Coming soon">
+              <Icon name={item.icon} />
               {item.label}
             </span>
           )
@@ -70,10 +74,12 @@ export default function Sidebar() {
           Log out
         </button>
         <div className="sidebar-user">
-          <span className="avatar" aria-hidden="true">{initials(user.name)}</span>
+          <span className={`avatar ${isAdmin ? "avatar--admin" : ""}`} aria-hidden="true">
+            {initials(name)}
+          </span>
           <span>
-            <strong>{user.name}</strong>
-            <small>{ROLE_LABEL[user.role]}</small>
+            <strong>{name}</strong>
+            <small>{isAdmin ? "Platform Lead" : "Event Host"}</small>
           </span>
         </div>
       </div>
