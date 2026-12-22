@@ -1,6 +1,6 @@
+import Logo from "../ui/Logo";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import Container from "./Container";
 import Button from "../ui/Button";
 
 export default function Navbar() {
@@ -9,10 +9,9 @@ export default function Navbar() {
 
   return (
     <header className="nav">
-      <Container className="nav-inner">
+      <div className="nav-inner">
         <Link to="/" className="logo" aria-label="EventMuse home">
-            <span className="logo-mark" aria-hidden="true">✦</span>
-            <span className="logo-text">Event<span className="logo-muse">Muse</span></span>
+            <Logo />
           </Link>
         <button
           className="nav-toggle"
@@ -33,7 +32,7 @@ export default function Navbar() {
             <Button to="/register" onClick={close}>Get started</Button>
           </div>
         </nav>
-      </Container>
+      </div>
     </header>
   );
 }

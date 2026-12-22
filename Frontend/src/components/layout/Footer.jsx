@@ -1,3 +1,4 @@
+import Logo from "../ui/Logo";
 import { Link } from "react-router-dom";
 import Container from "./Container";
 
@@ -8,8 +9,7 @@ export default function Footer() {
     <footer id="contact" className="footer">
       <Container className="footer-inner">
         <Link to="/" className="logo" aria-label="EventMuse home">
-            <span className="logo-mark" aria-hidden="true">✦</span>
-            <span className="logo-text">Event<span className="logo-muse">Muse</span></span>
+            <Logo />
           </Link>
         <nav className="footer-links">
           <Link to="/login">Log in</Link>
