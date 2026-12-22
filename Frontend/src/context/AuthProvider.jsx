@@ -6,7 +6,6 @@ export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Restore the session from the cookie when the app loads.
   useEffect(() => {
     let active = true;
     getMe()
@@ -20,6 +19,7 @@ export default function AuthProvider({ children }) {
 
   const login = useCallback(async (credentials) => {
     const loggedIn = await loginRequest(credentials);
+    localStorage.setItem("eventmuse_login_at", new Date().toISOString());
     setUser(loggedIn);
     return loggedIn;
   }, []);
@@ -28,6 +28,7 @@ export default function AuthProvider({ children }) {
     try {
       await logoutRequest();
     } finally {
+      localStorage.removeItem("eventmuse_login_at");
       setUser(null);
     }
   }, []);

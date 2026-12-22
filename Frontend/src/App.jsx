@@ -5,6 +5,8 @@ import RegisterPage from "./pages/RegisterPage";
 import TermsPage from "./pages/TermsPage";
 import EventsPage from "./pages/EventsPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
+import UserDashboardPage from "./pages/UserDashboardPage";
+import PlanningTipsPage from "./pages/PlanningTipsPage";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import RoleRoute from "./routes/RoleRoute";
@@ -20,10 +22,12 @@ export default function App() {
       {/* Logged-in pages */}
       <Route element={<ProtectedRoute />}>
         <Route element={<RoleRoute roles={["user"]} />}>
+          <Route path="/dashboard" element={<UserDashboardPage />} />
           <Route path="/events" element={<EventsPage />} />
         </Route>
         <Route element={<RoleRoute roles={["admin"]} />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/tips" element={<PlanningTipsPage />} />
         </Route>
       </Route>
 
