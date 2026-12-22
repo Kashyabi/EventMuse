@@ -1,137 +1,112 @@
 import { useEffect, useState } from "react";
-import DashboardLayout from "../components/layout/DashboardLayout";
-import TipForm from "../components/admin/TipForm";
+import Sidebar from "../components/layout/Sidebar";
 import Alert from "../components/ui/Alert";
-import { getAdminStats, getTips, createTip, updateTip, deleteTip } from "../services/admin";
-
-// Static numbers until events, templates and inspiration posts have their own API.
-const STATIC_STATS = { events: 3, templates: 2, inspiration: 2 };
+import Icon from "../components/ui/Icon";
+import { Action, Block, DashHeader, StatCard } from "../components/dashboard/DashboardParts";
+import { getAdminStats } from "../services/admin";
+import { PLATFORM_ACTIVITY, PLATFORM_STATS, RECENT_HOSTS, TOP_TEMPLATES } from "../data/sampleData";
+import "../styles/dashboard.css";
 
 export default function AdminDashboardPage() {
   const [registeredUsers, setRegisteredUsers] = useState(null);
-  const [tips, setTips] = useState([]);
-  const [editing, setEditing] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
-    Promise.all([getAdminStats(), getTips()])
-      .then(([stats, list]) => {
-        if (!active) return;
-        setRegisteredUsers(stats.registered_users);
-        setTips(list);
-      })
-      .catch((err) => active && setError(err.message))
-      .finally(() => active && setLoading(false));
+    getAdminStats()
+      .then((stats) => active && setRegisteredUsers(stats.registered_users))
+      .catch((err) => active && setError(err.message));
     return () => {
       active = false;
     };
   }, []);
 
-  // Create or update, depending on whether a tip is being edited.
-  const handleSave = async (values) => {
-    setError("");
-    try {
-      if (editing) {
-        const saved = await updateTip(editing.id, values);
-        setTips((list) => list.map((t) => (t.id === saved.id ? saved : t)));
-        setEditing(null);
-      } else {
-        const saved = await createTip(values);
-        setTips((list) => [...list, saved]);
-      }
-    } catch (err) {
-      setError(err.message);
-      throw err;
-    }
-  };
-
-  const handleDelete = async (tip) => {
-    if (!window.confirm(`Delete the tip "${tip.title}"?`)) return;
-    setError("");
-    try {
-      await deleteTip(tip.id);
-      setTips((list) => list.filter((t) => t.id !== tip.id));
-      if (editing?.id === tip.id) setEditing(null);
-    } catch (err) {
-      setError(err.message);
-    }
-  };
-
   return (
-    <DashboardLayout
-      title="Admin Dashboard & Planning Tips"
-      subtitle="Platform overview, and publish, update or remove planning tips."
-    >
-      <section className="stat-grid" aria-label="Platform overview">
-        <div className="stat">
-          <span>Registered users</span>
-          <strong>{registeredUsers ?? "–"}</strong>
-        </div>
-        <div className="stat">
-          <span>Events</span>
-          <strong>{STATIC_STATS.events}</strong>
-        </div>
-        <div className="stat">
-          <span>Available templates</span>
-          <strong>{STATIC_STATS.templates}</strong>
-        </div>
-        <div className="stat">
-          <span>Inspiration posts</span>
-          <strong>{STATIC_STATS.inspiration}</strong>
-        </div>
-      </section>
-
-      <section>
-        <h2>Planning Tips Management</h2>
+    <div className="app-shell app-shell--dash">
+      <Sidebar />
+      <main className="app-main">
+        <DashHeader
+          title="Hi, Admin"
+          subtitle="Platform overview, recent host signups, and template activity across EventMuse."
+        />
         {error && <Alert type="error">{error}</Alert>}
 
-        <TipForm
-          key={editing ? editing.id : "new"}
-          editing={editing}
-          onSubmit={handleSave}
-          onCancel={() => setEditing(null)}
-        />
-
-        <div className="panel table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Tip</th>
-                <th className="actions">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tips.map((t) => (
-                <tr key={t.id}>
-                  <td>{t.title}</td>
-                  <td>{t.tip}</td>
-                  <td className="actions">
-                    <button type="button" className="link-btn" onClick={() => setEditing(t)}>
-                      Edit
-                    </button>
-                    <button type="button" className="link-btn link-btn--danger" onClick={() => handleDelete(t)}>
-                      Delete
-                    </button>
-                  </td>
-                </tr>
-              ))}
-              {!loading && tips.length === 0 && (
-                <tr>
-                  <td colSpan={3} className="empty">No planning tips yet. Add the first one above.</td>
-                </tr>
-              )}
-              {loading && (
-                <tr>
-                  <td colSpan={3} className="empty">Loading tips…</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+        <div className="metric-grid">
+          <StatCard tone="yellow" label="Registered users" value={registeredUsers ?? "–"} />
+          <StatCard tone="pink" label="Active events" value={PLATFORM_STATS.activeEvents} note="12 this month" />
+          <StatCard tone="mint" label="Available templates" value={PLATFORM_STATS.templates} note="6 categories" />
+          <StatCard tone="lilac" label="Inspiration posts" value={PLATFORM_STATS.inspiration} note="4 drafts" noteTone="accent" />
         </div>
-      </section>
-    </DashboardLayout>
+
+        <div className="dash-columns">
+          <div>
+            <Block title="Recent Event Hosts" aside={<span className="block-note">Last 7 days</span>}>
+              <div className="box box--flush">
+                <table className="hosts">
+                  <thead>
+                    <tr>
+                      <th>Host</th>
+                      <th>Events</th>
+                      <th>Last Logged In</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {RECENT_HOSTS.map((h) => (
+                      <tr key={h.email}>
+                        <td>
+                          <strong>{h.name}</strong>
+                          <small>{h.email}</small>
+                        </td>
+                        <td>{h.events}</td>
+                        <td>{h.seen}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Block>
+
+            <Block title="Platform Activity">
+              <ul className="box list">
+                {PLATFORM_ACTIVITY.map((a) => (
+                  <li key={a.title} className="activity">
+                    <Icon name={a.icon} />
+                    <div>
+                      <strong>{a.title}</strong>
+                      <small>{a.text}</small>
+                    </div>
+                    <small>{a.when}</small>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          </div>
+
+          <div>
+            <Block title="Quick Actions">
+              <div className="box actions-box">
+                <Action to="/admin/tips" label="Manage Planning Tips" icon="tips" />
+                <Action label="Review Templates" icon="templates" />
+                <Action label="Edit Categories" icon="categories" />
+              </div>
+            </Block>
+
+            <Block title="Top Templates">
+              <ul className="box list">
+                {TOP_TEMPLATES.map((t) => (
+                  <li key={t.name}>
+                    <div>
+                      <strong>{t.name}</strong>
+                      <small>{t.type}</small>
+                    </div>
+                    <span className="note note--accent">{t.uses} uses</span>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }
