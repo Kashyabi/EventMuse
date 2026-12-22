@@ -5,7 +5,7 @@ import { getTips, addTip, editTip, removeTip } from "../controllers/tipControlle
 
 const router = express.Router();
 
-// every route below needs a logged-in admin
+
 router.use(protect, restrictTo("admin"));
 
 router.get("/dashboard", getDashboard);

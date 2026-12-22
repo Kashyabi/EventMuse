@@ -3,7 +3,6 @@ import { validateTip } from "../../utils/validators";
 
 const EMPTY = { title: "", tip: "" };
 
-// Add form. Becomes the edit form when `editing` is set (the parent remounts it with a key).
 export default function TipForm({ editing, onSubmit, onCancel }) {
   const [values, setValues] = useState(editing ? { title: editing.title, tip: editing.tip } : EMPTY);
   const [errors, setErrors] = useState({});

@@ -1,7 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
-// Needs a logged-in user. Anyone else is sent to the login page.
 export default function ProtectedRoute() {
   const { user, loading } = useAuth();
   const location = useLocation();
