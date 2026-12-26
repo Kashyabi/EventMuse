@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "./AuthContext";
-import { getMe, loginRequest, logoutRequest } from "../services/auth";
+import { getMe, loginRequest, logoutRequest } from "../api/auth";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -34,7 +34,7 @@ export default function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, loading, isAdmin: user?.role === "admin", login, logout }),
+    () => ({ user, loading, isAdmin: user?.role === "admin", login, logout, updateUser: setUser }),
     [user, loading, login, logout]
   );
 
