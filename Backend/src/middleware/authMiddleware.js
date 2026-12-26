@@ -1,14 +1,14 @@
 import { AppError } from "../utils/AppError.js";
 import { COOKIE_NAME, verifyToken } from "../utils/token.js";
+import { findById } from "../models/userModel.js";
 
-export function protect(req, res, next) {
+export async function protect(req, res, next) {
   const token = req.cookies?.[COOKIE_NAME];
   if (!token) throw new AppError("Please log in to continue", 401);
 
+  let decoded;
   try {
-    const { id, role } = verifyToken(token);
-    req.user = { id, role };
-    next();
+    decoded = verifyToken(token);
   } catch (err) {
     const message =
       err.name === "TokenExpiredError"
@@ -16,6 +16,12 @@ export function protect(req, res, next) {
         : "Invalid session. Please log in again";
     throw new AppError(message, 401);
   }
+
+  const user = await findById(decoded.id);
+  if (!user) throw new AppError("Account no longer exists. Please sign up again", 401);
+
+  req.user = user;
+  next();
 }
 
 export const restrictTo = (...roles) => (req, res, next) => {

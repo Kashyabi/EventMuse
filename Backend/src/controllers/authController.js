@@ -8,7 +8,7 @@ import {
   clearCookieOptions,
 } from "../utils/token.js";
 import { createUser, findByEmail, findById } from "../models/userModel.js";
-import { ADMIN_EMAIL } from "../config/admin.js";
+import { ADMIN_EMAIL } from "../config/seedAdmin.js";
 
 export async function register(req, res) {
   const error = validateRegister(req.body);
@@ -19,7 +19,7 @@ export async function register(req, res) {
   const name = req.body.name.trim();
   const email = req.body.email.trim().toLowerCase();
 
-  // The admin account is fixed (see config/admin.js); public sign-up never creates one.
+  // The admin account is fixed (see config/seedAdmin.js); public sign-up never creates one.
   if (email === ADMIN_EMAIL) {
     throw new AppError("Email already registered", 409);
   }
@@ -59,6 +59,7 @@ export async function login(req, res) {
       name: user.name,
       email: user.email,
       role: user.role,
+      avatar_path: user.avatar_path,
       created_at: user.created_at,
     },
   });
