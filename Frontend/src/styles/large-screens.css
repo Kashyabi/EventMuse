@@ -1,0 +1,11 @@
+/* Sprint 5, "proper width filling": only applies to wide screens. Delete this file to undo. */
+@media (min-width: 1440px) {
+  .container { max-width: 88vw; }
+  .hero-inner { max-width: 88vw; }
+}
+@media (min-width: 1900px) {
+  html { font-size: 18px; }
+}
+@media (min-width: 2400px) {
+  html { font-size: 20px; }
+}
