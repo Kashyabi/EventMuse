@@ -1,0 +1,74 @@
+/* Styles for the pages added in sprint 5. Existing pages do not use these classes. */
+.avatar-img { object-fit: cover; }
+.edit-profile { display: block; font-size: 0.75rem; color: #5230cd; }
+
+.picture-picker { display: flex; align-items: center; gap: 14px; }
+.picture-picker > img, .picture-picker > span { width: 72px; height: 72px; flex: none; border-radius: 50%; object-fit: cover; }
+.picture-picker > span { display: grid; place-items: center; border: 2px dashed #c9c4d7; color: #5d5473; font-size: 1.5rem; }
+.picture-picker small { display: block; margin-top: 4px; color: #5d5473; font-size: 0.75rem; }
+
+.file-button { display: inline-block; padding: 8px 18px; border: 1px solid #c9c4d7; border-radius: 8px; background: #f7f1fe; color: #1c1a23; font: 600 0.8rem var(--font); text-decoration: none; cursor: pointer; }
+.file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-button:focus-within { outline: 3px solid var(--purple-deep); }
+.file-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.8rem; color: #484555; }
+.small-label { display: block; margin-bottom: 6px; font-size: 0.75rem; font-weight: 600; color: #484555; }
+
+.form-field select { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); color: var(--ink); font: 400 0.92rem var(--font); }
+.btn-add:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Guests & RSVP */
+.rsvp-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.rsvp-filters button { min-width: 90px; padding: 5px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 500 0.8rem var(--font); cursor: pointer; }
+.rsvp-filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.guest-columns { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 22%, 340px); gap: 16px; align-items: start; }
+.rsvp { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 0.75rem; }
+.rsvp--confirmed { background: #dcf4e8; color: #166534; }
+.rsvp--invited { background: #e1e9fc; color: #2f4fb0; }
+.rsvp--pending { background: #fef0cc; color: #7a5200; }
+.rsvp--declined { background: #fde0e6; color: #a3153c; }
+.rsvp-summary { display: flex; flex-direction: column; gap: 14px; }
+.app-main .rsvp-summary h2 { margin: 0; font-size: 0.95rem; }
+.rsvp-summary small { color: var(--muted); font-size: 0.75rem; }
+.meter { height: 6px; border-radius: 999px; background: #eeeafb; }
+.meter span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.reminder { text-align: center; text-decoration: none; }
+
+/* Purple-style pages: vibe generator and templates */
+.vibe-form .form-field label { font-weight: 600; color: #484555; }
+.app-shell--dash .form-field input { background: #f7f1fe; border-color: #c9c4d7; }
+.app-shell--dash .btn-add { background: #5230cd; }
+.app-shell--dash .link-btn:not(.link-btn--danger) { color: #5230cd; }
+.row-actions { white-space: nowrap; }
+
+.template-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-top: 16px; }
+.app-shell--dash .card-title { padding: 20px 24px; border-bottom: 1px solid #c9c4d7; font-size: 1.125rem; }
+.template-table td:nth-child(3), .template-table th:nth-child(3) { text-align: left; }
+.template-table td:nth-child(3) { overflow-wrap: anywhere; }
+
+.idea { display: flex; justify-content: space-between; gap: 24px; }
+.app-shell--dash .idea h2 { margin-bottom: 14px; font-size: 1.25rem; }
+.idea dl { margin: 0 0 16px; font-size: 0.875rem; }
+.idea dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; margin-bottom: 6px; }
+.idea dt { color: #484555; }
+.idea dd { margin: 0; overflow-wrap: anywhere; }
+.idea > img { width: clamp(180px, 28%, 340px); align-self: stretch; max-height: 260px; object-fit: cover; border-radius: 999px 999px 8px 8px; }
+.moodboard ul { list-style: none; margin: 12px 0; padding: 0; }
+.moodboard li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-block: 8px; font-size: 0.875rem; overflow-wrap: anywhere; }
+.rename { display: flex; flex: 1; flex-wrap: wrap; gap: 8px; }
+.rename input { flex: 1; min-width: 180px; padding: 6px 10px; border: 1px solid #c9c4d7; border-radius: 8px; }
+
+@media (max-width: 1100px) { .guest-columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) { .template-table { min-width: 640px; } }
+@media (max-width: 600px) {
+  .idea { flex-direction: column; }
+  .idea > img { width: 100%; }
+}
+
+/* "Save as PDF" prints only the moodboard. */
+@media print {
+  .sidebar, .dash-top, .vibe-form, .idea, .moodboard button, .moodboard .block-note { display: none !important; }
+  .app-shell { display: block; background: #fff; }
+}
+.picture-picker ~ .form-actions { margin-top: 14px; }
+.app-main section > .alert { margin-bottom: 14px; }

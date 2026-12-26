@@ -1,24 +1,25 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import Icon from "../ui/Icon";
 import Logo from "../ui/Logo";
+import { uploadUrl } from "../../api/profile";
 
 // Items without "to" have no page yet.
 const NAV = {
   user: [
     { label: "Dashboard", icon: "home", to: "/dashboard" },
     { label: "Events & Planner", icon: "events", to: "/events" },
-    { label: "Guests & RSVP", icon: "guests" },
+    { label: "Guests & RSVP", icon: "guests", to: "/guests" },
     { label: "Budget Planner", icon: "budget" },
     { label: "Schedule", icon: "schedule" },
     { label: "Vendors", icon: "vendors" },
-    { label: "AI Vibe Generator", icon: "vibe" },
+    { label: "AI Vibe Generator", icon: "vibe", to: "/vibe" },
   ],
   admin: [
     { label: "Dashboard", icon: "grid", to: "/admin" },
     { label: "Planning Tips", icon: "tips", to: "/admin/tips" },
-    { label: "Templates", icon: "templates" },
-    { label: "Categories", icon: "categories" },
+    { label: "Templates", icon: "templates", to: "/admin/templates" },
+    { label: "Categories", icon: "categories", to: "/admin/categories" },
   ],
 };
 
@@ -74,12 +75,17 @@ export default function Sidebar() {
           Log out
         </button>
         <div className="sidebar-user">
-          <span className={`avatar ${isAdmin ? "avatar--admin" : ""}`} aria-hidden="true">
-            {initials(name)}
-          </span>
+          {user.avatar_path ? (
+            <img className="avatar avatar-img" src={uploadUrl(user.avatar_path)} alt="" />
+          ) : (
+            <span className={`avatar ${isAdmin ? "avatar--admin" : ""}`} aria-hidden="true">
+              {initials(name)}
+            </span>
+          )}
           <span>
             <strong>{name}</strong>
-            <small>{isAdmin ? "Platform Lead" : "Event Host"}</small>
+            {isAdmin && <small>Platform Lead</small>}
+            <Link to="/profile" className="edit-profile">Edit Profile</Link>
           </span>
         </div>
       </div>

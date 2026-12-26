@@ -3,7 +3,7 @@ import DashboardLayout from "../components/layout/DashboardLayout";
 import TipForm from "../components/admin/TipForm";
 import Alert from "../components/ui/Alert";
 import { PLATFORM_STATS } from "../data/sampleData";
-import { getAdminStats, getTips, createTip, updateTip, deleteTip } from "../services/admin";
+import { getAdminStats, getTips, createTip, updateTip, deleteTip } from "../api/admin";
 
 
 export default function PlanningTipsPage() {

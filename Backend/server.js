@@ -1,15 +1,18 @@
 import "dotenv/config";
 import { createRequire } from "node:module";
+import path from "node:path";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
-import { initDb } from "./src/config/initDB.js";
+import { initDb } from "./src/config/initDb.js";
+import { UPLOAD_ROOT } from "./src/config/paths.js";
 import authRoutes from "./src/routes/authRoutes.js";
 import userRoutes from "./src/routes/userRoutes.js";
 import adminRoutes from "./src/routes/adminRoutes.js";
+import profileRoutes from "./src/routes/profileRoutes.js";
 
 const require = createRequire(import.meta.url);
 if (require("express/package.json").version.startsWith("4")) {
@@ -29,6 +32,8 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
+// Only profile pictures are public. Template PDFs go through a protected route.
+app.use("/uploads/avatars", express.static(path.join(UPLOAD_ROOT, "avatars"), { maxAge: "7d" }));
 
 app.get("/", (req, res) => {
   res.send("EventMuse backend says hello!");
@@ -49,6 +54,7 @@ app.get("/api/about", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/profile", profileRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/admin", adminRoutes);
 

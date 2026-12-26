@@ -4,7 +4,7 @@ import AuthLayout, { PasswordField } from "../components/auth/AuthLayout";
 import Input from "../components/ui/Input";
 import Alert from "../components/ui/Alert";
 import { validateRegister } from "../utils/validators";
-import { registerRequest } from "../services/auth";
+import { registerRequest } from "../api/auth";
 
 export default function RegisterPage() {
   const navigate = useNavigate();

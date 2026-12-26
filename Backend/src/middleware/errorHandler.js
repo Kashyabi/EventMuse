@@ -12,6 +12,16 @@ export function errorHandler(err, req, res, next) {
     message = "Session expired or invalid. Please log in again";
   }
 
+  if (err.code === "LIMIT_FILE_SIZE") {
+    statusCode = 413;
+    message = "That file is too large";
+  }
+
+  if (err.code === "LIMIT_UNEXPECTED_FILE" || err.code === "LIMIT_FILE_COUNT") {
+    statusCode = 400;
+    message = "Unexpected file field";
+  }
+
   if (err.code === "23505") {
     statusCode = 409;
     message = "That record already exists";
