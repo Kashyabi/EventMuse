@@ -3,7 +3,7 @@ import Sidebar from "../components/layout/Sidebar";
 import Alert from "../components/ui/Alert";
 import Icon from "../components/ui/Icon";
 import { Action, Block, DashHeader, StatCard } from "../components/dashboard/DashboardParts";
-import { getAdminStats } from "../services/admin";
+import { getAdminStats } from "../api/admin";
 import { PLATFORM_ACTIVITY, PLATFORM_STATS, RECENT_HOSTS, TOP_TEMPLATES } from "../data/sampleData";
 import "../styles/dashboard.css";
 
